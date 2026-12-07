@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 <style>
 .dl-cards{
   display:grid;
@@ -202,6 +203,84 @@
   box-sizing:border-box !important;
   padding-left:0 !important;
   padding-right:0 !important;
+}
+.magnetic-field{
+  position:relative;
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:flex-start;
+  gap:16px;
+  padding:8px 0 4px;
+}
+.beyond-section{
+  max-width:932px !important;
+}
+.magnetic-card{
+  position:relative;
+  width:300px;
+  height:300px;
+  flex:0 0 300px;
+  overflow:hidden;
+  border:0;
+  border-radius:18px;
+  padding:22px 20px 20px;
+  background:#1d1d1d;
+  box-shadow:var(--sh);
+  text-align:left;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  color:#fff;
+}
+.magnetic-card img{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  z-index:0;
+}
+.magnetic-card::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:1;
+  background:linear-gradient(to top, rgba(15,23,42,.82) 0%, rgba(15,23,42,.42) 48%, rgba(15,23,42,.28) 100%);
+}
+.magnetic-card > i,
+.magnetic-card h3,
+.magnetic-card p{
+  position:relative;
+  z-index:2;
+}
+.magnetic-card > i{
+  display:block;
+  color:#fff;
+  font-size:1.61rem;
+  line-height:1;
+  margin-bottom:14px;
+}
+.magnetic-card h3{
+  font-size:1rem;
+  font-weight:700;
+  letter-spacing:-.01em;
+  margin:0 0 6px;
+  color:#fff;
+}
+.magnetic-card p{
+  margin:0;
+  color:#fff;
+  font-size:.92rem;
+  line-height:1.45;
+}
+@media (max-width:980px){
+  .beyond-section{ max-width:100% !important; }
+  .magnetic-card{
+    width:min(300px, 100%);
+    height:auto;
+    aspect-ratio:1 / 1;
+    flex:1 1 280px;
+  }
 }
 html[data-theme="light"] .milestones-section{
   background:#FEFCFB;
@@ -640,6 +719,37 @@ html[data-theme="light"] .fit-copy{
       </aside>
     </div>
 
+    <div class="milestones-section beyond-section">
+      <div class="sl">Beyond Design</div>
+      <h2 class="st" style="margin-bottom:32px">Exploring the world through hiking and photography</h2>
+      <div class="magnetic-field" id="magneticField">
+        <article class="magnetic-card" data-magnetic>
+          <img src="images/about/interests.jpg" alt="">
+          <i class="fa-solid fa-heart" aria-hidden="true"></i>
+          <h3>Interests</h3>
+          <p>Hiking</p>
+        </article>
+        <article class="magnetic-card" data-magnetic>
+          <img src="images/about/camera-gear.jpg" alt="">
+          <i class="fa-solid fa-camera" aria-hidden="true"></i>
+          <h3>Camera Gear</h3>
+          <p>Canon 6D Mark II</p>
+        </article>
+        <article class="magnetic-card" data-magnetic>
+          <img src="images/about/favourite-place.jpg" alt="">
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <h3>Favourite Place</h3>
+          <p>Tai Mo Shan</p>
+        </article>
+      </div>
+    </div>
+
+
+
+
+
+
+
     <div class="milestones-section">
       <div class="sl">Milestones</div>
         <h2 class="st" style="margin-bottom:32px">Special moments</h2>
@@ -780,6 +890,73 @@ html[data-theme="light"] .fit-copy{
 <footer>© <span data-year></span> Kimi Chan</footer>
 
 <script>
+(function(){
+  var field = document.getElementById("magneticField");
+  if (!field) return;
+  var cards = Array.prototype.slice.call(field.querySelectorAll("[data-magnetic]"));
+  if (!cards.length) return;
+
+  var radius = 160;
+  var strength = 0.35;
+  var stiffness = 180;
+  var damping = 18;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  if (reduce || !fine) return;
+
+  var states = cards.map(function(el){
+    el.style.willChange = "transform";
+    return { el: el, cx: 0, cy: 0, x: 0, y: 0, vx: 0, vy: 0 };
+  });
+  var pointer = null;
+  var last = null;
+  var raf = 0;
+
+  function measure(){
+    var box = field.getBoundingClientRect();
+    states.forEach(function(s){
+      var r = s.el.getBoundingClientRect();
+      s.cx = r.left + r.width / 2 - box.left - s.x;
+      s.cy = r.top + r.height / 2 - box.top - s.y;
+    });
+  }
+  measure();
+  window.addEventListener("resize", measure);
+  if (window.ResizeObserver) new ResizeObserver(measure).observe(field);
+
+  field.addEventListener("pointermove", function(e){
+    var box = field.getBoundingClientRect();
+    pointer = { x: e.clientX - box.left, y: e.clientY - box.top };
+  }, { passive: true });
+  field.addEventListener("pointerleave", function(){ pointer = null; }, { passive: true });
+
+  function step(time){
+    var dt = Math.min(last == null ? 0 : (time - last) / 1000, 0.05);
+    last = time;
+    states.forEach(function(s){
+      var tx = 0, ty = 0;
+      if (pointer){
+        var dx = pointer.x - s.cx;
+        var dy = pointer.y - s.cy;
+        var dist = Math.hypot(dx, dy);
+        if (dist > 0 && dist < radius){
+          var falloff = Math.pow(1 - dist / radius, 2);
+          tx = dx * strength * falloff;
+          ty = dy * strength * falloff;
+        }
+      }
+      s.vx += ((tx - s.x) * stiffness - s.vx * damping) * dt;
+      s.vy += ((ty - s.y) * stiffness - s.vy * damping) * dt;
+      s.x += s.vx * dt;
+      s.y += s.vy * dt;
+      s.el.style.transform = "translate3d(" + s.x.toFixed(2) + "px," + s.y.toFixed(2) + "px,0)";
+    });
+    raf = requestAnimationFrame(step);
+  }
+  raf = requestAnimationFrame(step);
+  window.addEventListener("pagehide", function(){ cancelAnimationFrame(raf); });
+})();
+
 (function(){
   document.querySelectorAll(".qa-q").forEach(function(btn){
     btn.addEventListener("click", function(){
