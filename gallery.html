@@ -22,6 +22,10 @@
   padding-top: 120px;
 }
 .ph-gallery .ct { max-width: 1100px; }
+.ph-gallery .lead {
+  max-width: none;
+  width: 100%;
+}
 
 /* Three equal-width columns; JS packs items so tops and bottoms line up */
 .gal-grid {
@@ -128,40 +132,36 @@
   margin-bottom:10px;
 }
 .gal-cta h2{
-  font-size:clamp(1.6rem,3vw,2.1rem);
-  font-weight:800;
-  letter-spacing:-.03em;
-  margin:0 0 12px;
+  font-size:clamp(1.7rem,3vw,2.2rem);
+  font-weight:700;
+  letter-spacing:-.025em;
+  line-height:1.2;
+  margin:0 0 10px;
+  color:var(--t);
 }
 .gal-cta p{
   color:var(--m);
   font-size:1.02rem;
   line-height:1.65;
-  max-width:460px;
+  max-width:none;
   margin:0 0 22px;
 }
 .gal-cta-actions{ display:flex; flex-wrap:wrap; gap:10px; }
 .gal-cta-visual{
   position:relative;
-  min-height:180px;
+  min-height:240px;
   display:flex;
   align-items:center;
   justify-content:center;
 }
 .gal-cta-photo{
-  width:168px;height:168px;border-radius:50%;
+  width:220px;height:220px;border-radius:50%;
   object-fit:cover;
   display:block;
   position:relative;
   z-index:1;
   border:3px solid var(--c);
   box-shadow:var(--sh);
-}
-.gal-cta-ring{
-  position:absolute;
-  width:210px;height:210px;
-  border:1px solid var(--b);
-  border-radius:50%;
 }
 @media (max-width:700px){
   .gal-cta{
@@ -171,22 +171,17 @@
     text-align:left;
     align-items:center;
   }
-  .gal-cta h2{ font-size:1.28rem; margin-bottom:10px; }
   .gal-cta p{ margin-left:0; margin-right:0; }
   .gal-cta-actions{ justify-content:flex-start; }
   .gal-cta-visual{
     min-height:0;
-    width:112px;
-    height:112px;
+    width:128px;
+    height:128px;
     flex-shrink:0;
   }
   .gal-cta-photo{
-    width:96px;
-    height:96px;
-  }
-  .gal-cta-ring{
-    width:112px;
-    height:112px;
+    width:120px;
+    height:120px;
   }
 }
 </style>
@@ -275,13 +270,14 @@
     <article class="gal-cta">
       <div class="gal-cta-copy">
         <div class="gal-cta-kicker">Stay in the frame</div>
-        <h2>Follow along on Instagram</h2>
+        <h2 class="st">Follow along on the social media</h2>
+        <p>Follow me on Instagram and Facebook for more photography, including cityscapes captured overseas.</p>
         <div class="gal-cta-actions">
-          <a class="btn bp" href="https://www.instagram.com/kimic.foto/" target="_blank" rel="noopener" style="color:#0f172a">Follow @kimic.foto</a>
+          <a class="btn bp" href="https://www.instagram.com/kimic.foto/" target="_blank" rel="noopener" style="color:#0f172a">Follow on Instagram</a>
+          <a class="btn bp" href="https://www.facebook.com/kimic.foto/" target="_blank" rel="noopener" style="color:#0f172a">Follow on Facebook</a>
         </div>
       </div>
       <div class="gal-cta-visual">
-        <span class="gal-cta-ring" aria-hidden="true"></span>
         <img class="gal-cta-photo" src="images/gallery/gallery-cta-icon.jpg" alt="">
       </div>
     </article>
