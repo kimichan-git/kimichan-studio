@@ -139,6 +139,7 @@
   margin:0 0 10px;
   color:var(--t);
 }
+.gal-cta-keep{ white-space:nowrap; }
 .gal-cta p{
   color:var(--m);
   font-size:1.02rem;
@@ -168,17 +169,22 @@
     grid-template-columns:1fr;
     gap:18px;
     padding:22px 18px;
-    text-align:left;
-    align-items:start;
+    text-align:center;
+    align-items:center;
   }
   .gal-cta-copy{
-    text-align:left;
+    text-align:center;
+    width:100%;
   }
-  .gal-cta p{ margin-left:0; margin-right:0; }
+  .gal-cta h2,
+  .gal-cta p{
+    text-align:center;
+  }
+  .gal-cta p{ margin-left:auto; margin-right:auto; }
   .gal-cta-actions{
-    justify-content:flex-start;
+    justify-content:center;
     flex-direction:column;
-    align-items:flex-start;
+    align-items:center;
   }
   .gal-cta-visual{
     order:-1;
@@ -278,7 +284,7 @@
     <article class="gal-cta">
       <div class="gal-cta-copy">
         <div class="gal-cta-kicker">Stay in the frame</div>
-        <h2 class="st">Follow along on the social media</h2>
+        <h2 class="st">Follow along on <span class="gal-cta-keep">the social media</span></h2>
         <p>Follow me on Instagram and Facebook for more photography, including cityscapes captured overseas.</p>
         <div class="gal-cta-actions">
           <a class="btn bp" href="https://www.instagram.com/kimic.foto/" target="_blank" rel="noopener" style="color:#0f172a">Follow on Instagram</a>
